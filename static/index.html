@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Scavenger Hunt</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="home-panel" id="homePanel">
+        <button class="settings-button" id="settingsButton" type="button" aria-label="Open settings">Settings</button>
+        <div class="privacy-link">Privacy Policy</div>
+        <div class="home-content">
+          <p class="eyebrow">Real-Time Riddle Finder</p>
+          <h1>AI Scavenger Hunt</h1>
+          <button id="enterHuntButton" type="button">Start The Hunt</button>
+        </div>
+        <div class="settings-menu hidden" id="settingsMenu">
+          <h2>Settings</h2>
+          <label class="toggle-row">
+            <span>Sound effects</span>
+            <input id="soundToggle" type="checkbox" checked />
+          </label>
+          <button id="closeSettingsButton" class="secondary" type="button">Close</button>
+        </div>
+      </section>
+
+      <section class="setup-panel hidden" id="setupPanel">
+        <div class="setup-copy">
+          <p class="eyebrow">Start The Hunt</p>
+          <h2>Build Your Team</h2>
+        </div>
+
+        <form id="setupForm" class="setup-form">
+          <section class="setup-step" id="playerCountStep">
+            <label>
+              Number of players
+              <select id="playerCountSelect">
+                <option value="1">1 Player</option>
+                <option value="2">2 Players</option>
+                <option value="3">3 Players</option>
+                <option value="4">4 Players</option>
+              </select>
+            </label>
+            <button id="playerCountNextButton" type="button">Continue</button>
+          </section>
+
+          <section class="setup-step hidden" id="playerNamesStep">
+            <div id="playerNameFields"></div>
+            <button id="namesNextButton" type="button">Continue</button>
+          </section>
+
+          <section class="setup-step hidden" id="environmentStep">
+            <label>
+              Environment
+              <select id="environmentSelect"></select>
+            </label>
+            <button type="submit">Launch Game</button>
+          </section>
+        </form>
+      </section>
+
+      <section class="game-panel hidden" id="gamePanel">
+        <header class="game-header">
+          <div>
+            <p class="eyebrow" id="playerLabel">Player</p>
+            <h2 id="roundLabel">Question 1 of 3</h2>
+          </div>
+          <div class="score-strip">
+            <div>
+              <span>Score</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+            <div>
+              <span>Timer</span>
+              <strong id="timerValue">45</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="play-grid">
+          <aside class="round-panel">
+            <div class="round-panel-top">
+              <p class="eyebrow">Game Master AI</p>
+              <span class="live-pill">Live scan</span>
+            </div>
+            <p class="riddle" id="riddleText">Get ready.</p>
+            <div class="detection-box">
+              <span>Latest detection</span>
+              <strong id="detectionText">Waiting...</strong>
+            </div>
+            <div class="action-row single">
+              <button id="exitGameButton" class="secondary" type="button">Exit Game</button>
+            </div>
+            <p class="message" id="messageText"></p>
+          </aside>
+
+          <section class="camera-stage">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="captureCanvas" width="640" height="480"></canvas>
+            <div class="scanner-frame" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="camera-overlay" id="cameraOverlay">Camera starting...</div>
+          </section>
+        </div>
+
+        <div class="round-feedback hidden" id="roundFeedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="ranking-panel hidden" id="rankingPanel">
+        <p class="eyebrow">Final Ranking</p>
+        <h2>Leaderboard</h2>
+        <ol id="rankingList" class="ranking-list"></ol>
+        <button id="playAgainButton" type="button">Play Again</button>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
